@@ -399,6 +399,102 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 @media (max-width:760px){.cb{bottom:64px}}
 @media print{.top,.sticky-bar{display:none}.js [data-reveal]{opacity:1;transform:none}}
 
+/* ===== Micro-interactions (10 principes) ===== */
+:root{--ouvre:260ms;--ok:#2b7420}
+/* 3. Icône + / − qui change avec un flou */
+.ic{display:inline-grid;width:18px;height:18px;flex:none;color:var(--red)}
+.ic svg{grid-area:1/1;width:18px;height:18px;transition:opacity 180ms ease,filter 180ms ease,transform 180ms var(--ease-out)}
+.ic .b,details[open]>summary .ic .a{opacity:0;filter:blur(5px);transform:scale(.5)}
+details[open]>summary .ic .b{opacity:1;filter:none;transform:none}
+.f-more{display:inline-flex;align-items:center;gap:8px}
+.f-more::before{content:"Voir le programme"}
+details.f[open] .f-more::before{content:"Masquer"}
+/* 2. La ligne s'agrandit sur place */
+details.f{position:relative;isolation:isolate}
+details.f::before{content:"";position:absolute;inset:0 -20px;z-index:-1;background:#fff;opacity:0;transition:opacity 160ms ease}
+details.f[open]::before{opacity:1}
+@supports (interpolate-size:allow-keywords){
+  details::details-content{block-size:0;overflow:clip;transition:block-size var(--ouvre) var(--ease-out),content-visibility var(--ouvre) allow-discrete}
+  details.f::details-content,.faq-list details::details-content{transition-duration:var(--ouvre)}
+  details[open]::details-content{block-size:auto}
+}
+/* 5. Titres révélés par un masque */
+@keyframes masque{from{clip-path:inset(0 0 100% 0);transform:translateY(10px)}to{clip-path:inset(-10% -2% -20% -2%);transform:none}}
+h1{animation:masque 390ms var(--ease-out) both}
+.js [data-masque]{clip-path:inset(0 0 100% 0)}
+.js [data-masque].in{clip-path:inset(-10% -2% -20% -2%);transition:clip-path 390ms var(--ease-out)}
+/* 10. Tout reste sous 400 ms */
+.js [data-reveal]{transition-duration:320ms}
+.js,.js body{scroll-behavior:auto}
+/* 1. Une pulsation, une seule, pour confirmer */
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(43,116,32,.55)}100%{box-shadow:0 0 0 16px rgba(43,116,32,0)}}
+.pulse{animation:pulse 390ms ease-out 1}
+/* 4. Élastique en bout de course */
+@keyframes bute-g{0%{transform:none}30%{transform:translateX(-9px)}65%{transform:translateX(3px)}100%{transform:none}}
+.bute{animation:bute-g 340ms ease-out 1}
+/* 6. Un seul point focal */
+.hero .kicker{color:var(--muted)}
+.top .btn{min-height:46px}
+.focal-ailleurs .top .btn-red{background:transparent;color:var(--ink);border-color:var(--ink)}
+/* 8. Loi de Fitts : cibles plus grandes */
+.top nav a:not(.btn){display:inline-flex;align-items:center;min-height:46px}
+.alt-tel,.after a,.dv-c a{display:inline-flex;align-items:center;min-height:46px}
+.faq-list details{padding:0}
+.faq-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;padding:14px 0}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list details[open] summary{margin-bottom:0}
+.faq-list details>p{padding:0 38px 20px 0}
+.field input,.field select{min-height:52px}
+.consent{gap:0;align-items:stretch;margin:12px 0}
+.consent input{width:22px;height:22px;margin:13px 0 0}
+.consent label{padding:12px 0 12px 12px;cursor:pointer;flex:1}
+.btn-block{min-height:58px;font-size:18px}
+.linkbtn{padding:8px 0}
+@media (hover:hover) and (pointer:fine){details.f summary:hover b,.faq-list summary:hover{color:var(--red)}}
+/* 9. Loi de Hick : l'essentiel d'abord */
+.plus{flex:1 1 100%;border-top:1px solid var(--rule)}
+.plus>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:50px;font-weight:700;font-size:16px;cursor:pointer}
+.plus>summary::-webkit-details-marker{display:none}
+.plus .form-grid{padding:4px 3px 10px}
+.pas{display:flex}
+.pas button{flex:0 0 52px;min-height:52px;border:1px solid #6d7780;background:#fff;color:var(--ink);font:inherit;font-size:24px;line-height:1;cursor:pointer;border-radius:2px;transition:background-color 100ms ease}
+.pas button:active{background:var(--panel)}
+.pas button:first-child{border-right:0}.pas button:last-child{border-left:0}
+.pas input{text-align:center;border-radius:0;-moz-appearance:textfield}
+.pas input::-webkit-inner-spin-button,.pas input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+/* envoi : le bouton s'agrandit en confirmation */
+#f-submit{display:flex;align-items:center;justify-content:center;gap:12px}
+#f-submit .rond{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:tour 700ms linear infinite}
+@keyframes tour{to{transform:rotate(360deg)}}
+#devis-form fieldset{border:0;margin:0;padding:0;min-width:0}
+#devis-form fieldset:disabled{opacity:.62}
+.recu{background:var(--ok);color:#fff;border-radius:2px;padding:22px;display:flex;gap:16px;align-items:flex-start;outline:0;font-size:17px}
+.recu b{display:block;font-family:var(--serif);font-size:24px;line-height:1.2;margin-bottom:6px}
+.recu svg{flex:none;width:34px;height:34px;animation:net 220ms var(--ease-out) both}
+@keyframes net{from{opacity:0;filter:blur(8px);transform:scale(.5)}}
+[tabindex="-1"]:focus{outline:0}
+/* 7. Au clavier ou en usage répété, pas d'attente */
+.clavier details::details-content,.clavier .ic svg,.clavier details.f::before{transition-duration:0s!important}
+@media(max-width:700px){
+  .top nav{width:100%;justify-content:space-between}
+  .sticky-bar{transition:transform 200ms var(--ease-out)}
+  .sticky-bar a{min-height:58px;display:flex;align-items:center;justify-content:center}
+  .focal-ailleurs .sticky-bar{transform:translateY(110%)}
+  .cta .btn-lg{width:100%}
+  /* avis : à faire glisser, avec un élastique au bout */
+  .rail{overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;margin:0 -20px;padding:0 20px;scroll-padding:20px;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail-in{display:flex;gap:12px;width:max-content;padding-right:20px}
+  .rail .q{width:76vw;max-width:310px;scroll-snap-align:start;background:#fff;border:1px solid var(--rule);padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  h1,.pulse,.bute,.recu svg{animation:none}
+  #f-submit .rond{animation-duration:2.4s}
+  .js [data-masque]{clip-path:none!important;transition:none!important}
+  .ic svg,details::details-content,details.f::before,.sticky-bar{transition:none!important}
+}
+@media print{.js [data-masque]{clip-path:none}}
+
 </style>
 <script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
 </head>
@@ -455,7 +551,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     <span class="f-dur">1 h</span>
     <span class="f-meta"><i>Pour qui</i>Tout salarié</span>
     <span class="f-meta"><i>Validation</i>Attestation de formation individuelle</span>
-    <span class="f-more" aria-hidden="true"></span>
+    <span class="f-more" aria-hidden="true"><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></span>
   </summary>
   <div class="f-body">
     <p class="f-hook">Une session courte pour apprendre à reconnaître un départ de feu et à agir avec le bon extincteur, dans le bon geste.</p>
@@ -472,7 +568,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     <span class="f-dur">3 h 30</span>
     <span class="f-meta"><i>Pour qui</i>Salariés désignés EPI</span>
     <span class="f-meta"><i>Validation</i>Attestation de formation individuelle</span>
-    <span class="f-more" aria-hidden="true"></span>
+    <span class="f-more" aria-hidden="true"><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></span>
   </summary>
   <div class="f-body">
     <p class="f-hook">Forme les salariés désignés EPI à intervenir dans les premières minutes d'un départ de feu, avant l'arrivée des secours.</p>
@@ -489,7 +585,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     <span class="f-dur">3 h</span>
     <span class="f-meta"><i>Pour qui</i>Guides-file et serre-file</span>
     <span class="f-meta"><i>Validation</i>Attestation de formation individuelle</span>
-    <span class="f-more" aria-hidden="true"></span>
+    <span class="f-more" aria-hidden="true"><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></span>
   </summary>
   <div class="f-body">
     <p class="f-hook">Prépare les guides-file et serre-file à organiser une évacuation rapide, ordonnée et complète.</p>
@@ -506,7 +602,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     <span class="f-dur">14 h</span>
     <span class="f-meta"><i>Pour qui</i>Tout salarié</span>
     <span class="f-meta"><i>Validation</i>Certificat SST, valable 24 mois</span>
-    <span class="f-more" aria-hidden="true"></span>
+    <span class="f-more" aria-hidden="true"><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></span>
   </summary>
   <div class="f-body">
     <p class="f-hook">La formation initiale de secourisme en entreprise, conforme au référentiel national SST.</p>
@@ -524,7 +620,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     <span class="f-dur">7 h</span>
     <span class="f-meta"><i>Pour qui</i>Titulaires du certificat SST</span>
     <span class="f-meta"><i>Validation</i>Certificat SST renouvelé pour 24 mois</span>
-    <span class="f-more" aria-hidden="true"></span>
+    <span class="f-more" aria-hidden="true"><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></span>
   </summary>
   <div class="f-body">
     <p class="f-hook">Le recyclage obligatoire pour conserver son certificat SST à jour.</p>
@@ -547,7 +643,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     </figure>
     <div class="qs">
       <p class="kicker gray">Extraits de fiches d'évaluation</p>
-      <div class="q"><p>« Intervenant clair et pédagogue ! Formation efficace ! »</p><span>Formation évacuation, Île-de-France, janvier 2026</span></div><div class="q"><p>« Le formateur était bien à notre écoute et répondait à nos demandes. »</p><span>Équipier de première intervention, Normandie, septembre 2026</span></div><div class="q"><p>« Très bien, évacuation avec effets pyrotechniques. »</p><span>Équipier de première intervention, Île-de-France, septembre 2026</span></div><div class="q"><p>« Formation très intéressante et assez vivante. »</p><span>Équipier de première intervention, Île-de-France, octobre 2026</span></div><div class="q"><p>« Cette formation est la plus complète et intéressante de celles réalisées auparavant. Formateur très pédagogique. »</p><span>Équipier de première intervention, Île-de-France, octobre 2026</span></div><div class="q"><p>« Quizz à faire sur le téléphone très sympa. »</p><span>Équipier de première intervention, Île-de-France, septembre 2026</span></div>
+      <div class="rail"><div class="rail-in"><div class="q"><p>« Intervenant clair et pédagogue ! Formation efficace ! »</p><span>Formation évacuation, Île-de-France, janvier 2026</span></div><div class="q"><p>« Le formateur était bien à notre écoute et répondait à nos demandes. »</p><span>Équipier de première intervention, Normandie, septembre 2026</span></div><div class="q"><p>« Très bien, évacuation avec effets pyrotechniques. »</p><span>Équipier de première intervention, Île-de-France, septembre 2026</span></div><div class="q"><p>« Formation très intéressante et assez vivante. »</p><span>Équipier de première intervention, Île-de-France, octobre 2026</span></div><div class="q"><p>« Cette formation est la plus complète et intéressante de celles réalisées auparavant. Formateur très pédagogique. »</p><span>Équipier de première intervention, Île-de-France, octobre 2026</span></div><div class="q"><p>« Quizz à faire sur le téléphone très sympa. »</p><span>Équipier de première intervention, Île-de-France, septembre 2026</span></div></div></div>
       <p class="src">Avis relevés sur les fiches d'évaluation de fin de formation et reproduits mot pour mot, sans nom de stagiaire ni d'entreprise. Sessions dispensées notamment pour le compte de différents organismes de formation (incendie et secourisme), en Normandie et en Île-de-France.</p>
     </div>
   </div>
@@ -583,7 +679,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 
 <section class="wrap faq" id="faq">
   <h2>Questions fréquentes</h2>
-  <div class="faq-list"><details><summary>Faut-il un nombre minimum de participants ?</summary><p>Non, les sessions s'adaptent à votre effectif, jusqu'à 10 participants par groupe pour garder un vrai suivi individuel.</p></details><details><summary>Où se déroule la formation ?</summary><p>Directement dans vos locaux, à Évreux, dans l'Eure, en Normandie ou en Île-de-France. Le matériel est apporté sur place.</p></details><details><summary>Combien de temps dure chaque formation ?</summary><p>Manipulation d'extincteur : 1 h. Formation à l'évacuation : 3 h. Équipier de Première Intervention : 3 h 30. MAC SST : 7 h. SST : 14 h.</p></details><details><summary>Comment est établi le tarif ?</summary><p>Chaque devis est établi selon la formation, le nombre de participants et le lieu. Il précise les frais de déplacement éventuels. TVA non applicable, article 261-4-4° du CGI.</p></details><details><summary>Les formations sont-elles finançables par un OPCO ?</summary><p>TERANGA M&amp;J FORMATION n'est pas certifié Qualiopi à ce jour : les formations sont donc facturées directement à l'entreprise, sans prise en charge OPCO. Pour les formations SST et MAC SST, l'assurance maladie peut intervenir jusqu'à 70 % après étude du dossier, pour les entreprises de 11 à 49 salariés.</p></details><details><summary>Quelle attestation est délivrée à l'issue de la formation ?</summary><p>Une attestation de formation individuelle pour l'extincteur, l'EPI et l'évacuation, ou un certificat SST valable 24 mois pour le SST et le MAC SST.</p></details><details><summary>Intervenez-vous en dehors de la Normandie ?</summary><p>Les interventions ont lieu principalement en Normandie, avec possibilité de déplacement en Île-de-France selon les disponibilités.</p></details></div>
+  <div class="faq-list"><details><summary>Faut-il un nombre minimum de participants ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>Non, les sessions s'adaptent à votre effectif, jusqu'à 10 participants par groupe pour garder un vrai suivi individuel.</p></details><details><summary>Où se déroule la formation ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>Directement dans vos locaux, à Évreux, dans l'Eure, en Normandie ou en Île-de-France. Le matériel est apporté sur place.</p></details><details><summary>Combien de temps dure chaque formation ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>Manipulation d'extincteur : 1 h. Formation à l'évacuation : 3 h. Équipier de Première Intervention : 3 h 30. MAC SST : 7 h. SST : 14 h.</p></details><details><summary>Comment est établi le tarif ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>Chaque devis est établi selon la formation, le nombre de participants et le lieu. Il précise les frais de déplacement éventuels. TVA non applicable, article 261-4-4° du CGI.</p></details><details><summary>Les formations sont-elles finançables par un OPCO ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>TERANGA M&amp;J FORMATION n'est pas certifié Qualiopi à ce jour : les formations sont donc facturées directement à l'entreprise, sans prise en charge OPCO. Pour les formations SST et MAC SST, l'assurance maladie peut intervenir jusqu'à 70 % après étude du dossier, pour les entreprises de 11 à 49 salariés.</p></details><details><summary>Quelle attestation est délivrée à l'issue de la formation ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>Une attestation de formation individuelle pour l'extincteur, l'EPI et l'évacuation, ou un certificat SST valable 24 mois pour le SST et le MAC SST.</p></details><details><summary>Intervenez-vous en dehors de la Normandie ?<span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span></summary><p>Les interventions ont lieu principalement en Normandie, avec possibilité de déplacement en Île-de-France selon les disponibilités.</p></details></div>
 </section>
 
 <section class="devis" id="devis">
@@ -595,25 +691,24 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     </div>
     <div class="form-shell">
       <form id="devis-form">
+        <fieldset id="f-champs">
         <div class="form-grid">
           <div class="field"><label for="f-entreprise">Entreprise</label><input id="f-entreprise" name="entreprise" type="text" autocomplete="organization" required></div>
           <div class="field"><label for="f-nom">Nom / prénom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required></div>
-          <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+          <div class="field full"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field">
             <label for="f-formation">Formation souhaitée</label>
             <select id="f-formation" name="formation">
-              <option>Extincteurs</option>
-              <option>EPI</option>
-              <option>Évacuation</option>
-              <option>SST</option>
-              <option>MAC SST</option>
-              <option>Plusieurs formations</option>
-              <option>Besoin de conseil</option>
+              <optgroup label="Incendie"><option>Extincteurs</option><option>EPI</option><option>Évacuation</option></optgroup>
+              <optgroup label="Secourisme"><option>SST</option><option>MAC SST</option></optgroup>
+              <optgroup label="À préciser ensemble"><option>Plusieurs formations</option><option>Besoin de conseil</option></optgroup>
             </select>
           </div>
-          <div class="field"><label for="f-participants">Nombre de participants (facultatif)</label><input id="f-participants" name="participants" type="number" min="1"></div>
-          <div class="field full"><label for="f-message">Message (facultatif)</label><textarea id="f-message" name="message" placeholder="Ville, période souhaitée, précisions utiles"></textarea></div>
+          <div class="field"><label for="f-participants">Nombre de participants (facultatif)</label><div class="pas"><button type="button" data-pas="-1" aria-label="Un participant de moins">&minus;</button><input id="f-participants" name="participants" type="number" min="1" inputmode="numeric"><button type="button" data-pas="1" aria-label="Un participant de plus">+</button></div></div>
+          <details class="plus"><summary><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span>Ajouter un téléphone ou un message</summary><div class="form-grid">
+          <div class="field full"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+          <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Ville, période souhaitée, précisions utiles"></textarea></div>
+          </div></details>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-gotcha">Ne pas remplir</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
 
@@ -624,6 +719,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
           <label for="f-consent">J'accepte que ces informations soient utilisées pour me recontacter concernant ma demande de devis.</label>
         </div>
 
+        </fieldset>
         <button type="submit" class="btn btn-primary btn-block" id="f-submit">Recevoir mon devis</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
@@ -748,7 +844,8 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
       window.location.href = 'mailto:terangamj@gmail.com?subject=' + encodeURIComponent(subjectTxt) + '&body=' + encodeURIComponent(body);
       return;
     }
-    submitBtn.disabled = true; const label = submitBtn.textContent; submitBtn.textContent = 'ENVOI EN COURS';
+    submitBtn.disabled = true; const label = submitBtn.textContent; submitBtn.innerHTML = '<span class="rond" aria-hidden="true"></span>Envoi en cours';
+    const lent = setTimeout(() => { status.textContent = 'La connexion est lente, votre demande est toujours en cours d\'envoi.'; }, 4000);
     fetch(FORM_ENDPOINT, {
       method: 'POST',
       headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
@@ -756,8 +853,19 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
     }).then(r => {
       if (!r.ok) throw new Error('http ' + r.status);
       track('devis-envoye');
-      form.innerHTML = '<div class="form-ok"><b>Merci, votre demande est bien envoyée.</b>Vous recevez une réponse personnalisée par e-mail ou par téléphone.</div>';
+      clearTimeout(lent); status.textContent = '';
+      // Le bouton s'agrandit en confirmation : la demande envoyée reste visible au-dessus
+      const h0 = submitBtn.offsetHeight, ok = document.createElement('div');
+      ok.className = 'recu'; ok.tabIndex = -1; ok.setAttribute('role', 'status');
+      ok.innerHTML = '<svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="15.5" stroke="#fff" stroke-width="3"/><path d="M10 17.5l5 5 9.5-10.5" stroke="#fff" stroke-width="3"/></svg><div><b>Merci, votre demande est bien envoyée.</b>Vous recevez une réponse personnalisée par e-mail ou par téléphone.</div>';
+      document.getElementById('f-champs').disabled = true;
+      submitBtn.replaceWith(ok); ok.focus({preventScroll: true});
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const h1 = ok.offsetHeight; ok.style.overflow = 'clip';
+        ok.animate({height: [h0 + 'px', h1 + 'px'], backgroundColor: ['#d4111f', '#2b7420']}, {duration: 280, easing: 'cubic-bezier(.23,1,.32,1)'}).onfinish = () => { ok.style.overflow = ''; window.teranga.une(ok, 'pulse'); };
+      }
     }).catch(() => {
+      clearTimeout(lent);
       submitBtn.disabled = false; submitBtn.textContent = label;
       status.className = 'form-status err';
       status.innerHTML = 'L\'envoi n\'a pas abouti. Appelez le <a href="tel:+33668894338">06 68 89 43 38</a> ou écrivez à <a href="mailto:terangamj@gmail.com">terangamj@gmail.com</a>.';
@@ -765,18 +873,98 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
   });
 </script>
 <script>
-// Apparition douce au défilement (transform + opacité, décalage de 60 ms entre éléments voisins)
+// ===== Micro-interactions =====
 (function(){
-  const root=document.documentElement;
-  if(!root.classList.contains('js')) return;
-  const sel='.figs > div, .steps > div, .two > div, .avis > *, .dv > *, .flist, .sec > h2, .sec > .sub, .band h2, .faq h2, .faq-list';
-  const els=[...document.querySelectorAll(sel)];
-  const seen=new Map();
-  els.forEach(el=>{ el.setAttribute('data-reveal',''); const i=seen.get(el.parentNode)||0; seen.set(el.parentNode,i+1); el.style.transitionDelay=(Math.min(i,4)*60)+'ms'; });
-  const show=el=>{ el.classList.add('in'); setTimeout(()=>{ el.style.transitionDelay=''; },900); };
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } }),{rootMargin:'0px 0px -8% 0px',threshold:.05});
-  els.forEach(el=>io.observe(el));
-  setTimeout(()=>els.forEach(show),4000); // filet de sécurité
+  const root=document.documentElement, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const calme=matchMedia('(prefers-reduced-motion: reduce)');
+  const une=(el,c)=>{ el.classList.remove(c); void el.offsetWidth; el.classList.add(c); el.addEventListener('animationend',()=>el.classList.remove(c),{once:true}); };
+  window.teranga={une};
+
+  // 5. Titres au masque, et apparition des seuls éléments marquants, une seule fois
+  if(root.classList.contains('js')){
+    const titres=$$('main h2'), blocs=$$('.figs > div, .steps > div, .pull');
+    titres.forEach(e=>e.setAttribute('data-masque',''));
+    const rang=new Map();
+    blocs.forEach(e=>{ e.setAttribute('data-reveal',''); const i=rang.get(e.parentNode)||0; rang.set(e.parentNode,i+1); e.style.transitionDelay=Math.min(i,3)*25+'ms'; });
+    const els=[...titres,...blocs]; let vivant=false;
+    const io=new IntersectionObserver(es=>{ vivant=true; es.forEach(e=>{ if(e.isIntersecting||e.boundingClientRect.bottom<0){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -8% 0px'});
+    els.forEach(e=>io.observe(e));
+    setTimeout(()=>{ if(!vivant) els.forEach(e=>e.classList.add('in')); },1500); // filet de sécurité
+  }
+
+  // 6. Un seul bouton rouge à la fois : celui de l'en-tête s'efface quand un autre est à l'écran
+  if('IntersectionObserver' in window){
+    const vus=new Set();
+    const io=new IntersectionObserver(es=>{ es.forEach(e=>vus[e.isIntersecting?'add':'delete'](e.target)); root.classList.toggle('focal-ailleurs',vus.size>0); });
+    [$('.cta .btn-lg'),$('#devis')].forEach(e=>io.observe(e));
+  }
+
+  // 2 et 7. Ouverture sur place ; plus rapide dès la deuxième fois, immédiate au clavier
+  const natif=CSS.supports('interpolate-size','allow-keywords');
+  let ouvertures=0;
+  document.addEventListener('click',e=>{
+    const s=e.target.closest('summary'); if(!s) return;
+    const d=s.parentElement, clavier=e.detail===0;
+    root.classList.toggle('clavier',clavier);
+    const duree=ouvertures++?140:260;
+    root.style.setProperty('--ouvre',duree+'ms');
+    if(natif||clavier||calme.matches) return;
+    e.preventDefault(); // navigateurs sans animation de hauteur
+    const h0=d.offsetHeight, ouvre=!d.open; let h1;
+    if(ouvre){ d.open=true; h1=d.offsetHeight; } else { d.open=false; h1=d.offsetHeight; d.open=true; }
+    d.style.overflow='clip';
+    d.animate({height:[h0+'px',h1+'px']},{duration:duree,easing:'cubic-bezier(.23,1,.32,1)'}).onfinish=()=>{ d.style.overflow=''; if(!ouvre) d.open=false; };
+  });
+
+  // 10. Seuil de Doherty : aucun défilement interne au-delà de 380 ms, quelle que soit la distance
+  let course=0;
+  const aller=cible=>{
+    const marge=getComputedStyle($('.top')).position==='sticky'?$('.top').offsetHeight:0;
+    const but=()=>Math.max(0,Math.min(cible.getBoundingClientRect().top+scrollY-marge,root.scrollHeight-innerHeight));
+    const fin=but(), max=innerHeight*.9, n=++course;
+    if(calme.matches){ scrollTo(0,fin); return; }
+    if(Math.abs(fin-scrollY)>max) scrollTo(0,fin-Math.sign(fin-scrollY)*max);
+    const dep=scrollY, t0=performance.now();
+    const pas=t=>{ if(n!==course) return; const p=Math.min(1,Math.max(0,(t-t0)/380)); scrollTo(0,dep+(but()-dep)*(1-Math.pow(1-p,3))); if(p<1) requestAnimationFrame(pas); };
+    requestAnimationFrame(pas);
+  };
+  ['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,()=>course++,{passive:true}));
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#"]'); if(!a||e.metaKey||e.ctrlKey||e.shiftKey) return;
+    const c=document.getElementById(a.getAttribute('href').slice(1)); if(!c) return;
+    e.preventDefault();
+    try{ history.pushState(null,'',a.getAttribute('href')); }catch(x){}
+    if(c.id!=='haut'){ c.tabIndex=-1; c.focus({preventScroll:true}); }
+    aller(c.id==='haut'?document.body:c);
+    // 1. La formation choisie est confirmée par une pulsation
+    if(a.dataset.preset&&!calme.matches) setTimeout(()=>une($('#f-formation'),'pulse'),420);
+  });
+  window.teranga.aller=aller;
+
+  // 1. Consentement coché : une pulsation
+  $('#f-consent').addEventListener('change',e=>{ if(e.target.checked) une(e.target,'pulse'); });
+
+  // 4. Nombre de participants : élastique quand on bute à 1
+  const nb=$('#f-participants');
+  $$('.pas button').forEach(b=>b.addEventListener('click',()=>{
+    const v=parseInt(nb.value,10)||0, n=v+Number(b.dataset.pas);
+    if(n<1){ if(v<1) nb.value=1; une(nb.parentElement,'bute'); } else nb.value=n;
+  }));
+
+  // 4. Avis sur téléphone : élastique au premier et au dernier (iOS le fait déjà seul)
+  const rail=$('.rail'), dedans=$('.rail-in');
+  if(rail&&!CSS.supports('-webkit-touch-callout','none')){
+    let x0=0,tire=0;
+    rail.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; tire=0; },{passive:true});
+    rail.addEventListener('touchmove',e=>{
+      const x=e.touches[0].clientX, dx=x-x0, max=rail.scrollWidth-rail.clientWidth;
+      const bout=max>4&&((dx>0&&rail.scrollLeft<=0)||(dx<0&&rail.scrollLeft>=max-1));
+      if(!bout){ x0=x; tire=0; dedans.style.transform=''; return; }
+      tire=Math.sign(dx)*60*(1-Math.exp(-Math.abs(dx)/140)); dedans.style.transform='translateX('+tire+'px)';
+    },{passive:true});
+    const lache=()=>{ if(!tire) return; const t=tire; tire=0; dedans.style.transform=''; if(!calme.matches) dedans.animate([{transform:'translateX('+t+'px)'},{transform:'translateX('+(-t*.12)+'px)',offset:.6},{transform:'none'}],{duration:360,easing:'ease-out'}); };
+    rail.addEventListener('touchend',lache); rail.addEventListener('touchcancel',lache);
+  }
 })();
 </script>
 </body>
