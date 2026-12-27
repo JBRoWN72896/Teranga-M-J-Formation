@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mémos stagiaires · Teranga M&amp;J Formation</title>
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="Téléchargez le mémo de votre formation incendie Teranga M&J Formation.">
+<link rel="icon" href="../favicon.ico">
+<style>
+@font-face{font-family:'Source Sans 3';src:url('../fonts/source-sans-3-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap}
+@font-face{font-family:'Source Serif 4';src:url('../fonts/source-serif-4-latin-wght-normal.woff2') format('woff2');font-weight:200 900;font-display:swap}
+:root{--paper:#f5f5f1;--ink:#15202b;--red:#c90f1c;--teal:#0e8793;--muted:#4f5a64;--rule:#c9ccc4;--panel:#ebebe4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.55 'Source Sans 3',system-ui,sans-serif}
+header{background:#111;color:#fff}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.top{display:flex;align-items:center;gap:14px;padding:14px 0}
+.top img{width:52px;height:52px;border-radius:50%}
+.top a{color:#fff;text-decoration:none;font:700 21px 'Source Serif 4',Georgia,serif}
+.bands{height:5px;background:linear-gradient(90deg,#c90f1c 0 25%,#ee9a14 25% 50%,#0e8793 50% 75%,#3f9a2b 75%)}
+h1{font:700 clamp(30px,5vw,44px)/1.1 'Source Serif 4',Georgia,serif;margin:42px 0 10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 30px}
+.memo{display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:start;background:#fff;border:1px solid var(--rule);border-left:6px solid var(--red);padding:20px;margin:0 0 18px;scroll-margin-top:20px}
+.memo:target{outline:3px solid var(--teal);outline-offset:3px}
+.memo img{width:150px;height:auto;border:1px solid var(--rule)}
+.memo h2{font:700 25px/1.2 'Source Serif 4',Georgia,serif;margin:0 0 4px}
+.memo p{margin:0 0 14px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border-radius:4px;font-weight:700;text-decoration:none}
+.btn.main{background:var(--red);color:#fff}
+.btn.alt{background:var(--panel);color:var(--ink);border:1px solid var(--rule)}
+.btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.note{background:var(--panel);padding:16px 20px;margin:28px 0;border-radius:4px}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:15px}
+footer a{color:var(--ink)}
+@media (max-width:620px){.memo{grid-template-columns:1fr}.memo img{width:120px}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><img src="../logo-96.png" alt=""><a href="../">Teranga M&amp;J Formation</a></div><div class="bands"></div></header>
+<main class="wrap">
+<h1>Votre mémo de formation</h1>
+<p class="lead">Retrouvez l'essentiel de votre formation, à garder sur votre téléphone ou à imprimer. La version à imprimer contient un encadré « Mon site » à compléter à votre poste.</p>
+
+<section class="memo" id="extincteur">
+<img src="apercu-extincteur.jpg" alt="Première page du mémo Utiliser un extincteur" width="150" height="212" loading="lazy">
+<div><h2>Utiliser un extincteur</h2><p>Formation Manipulation des extincteurs. Les trois règles, le bon extincteur pour chaque feu, les gestes dans l'ordre.</p>
+<div class="btns"><a class="btn main" href="memo-extincteur.pdf" download>Télécharger le mémo</a><a class="btn alt" href="memo-extincteur-a-imprimer.pdf" download>Version à imprimer</a></div></div>
+</section>
+
+<section class="memo" id="epi">
+<img src="apercu-equipier-premiere-intervention.jpg" alt="Première page du mémo Équipier de première intervention" width="150" height="212" loading="lazy">
+<div><h2>Équipier de première intervention</h2><p>Formation EPI. Votre mission, le feu et sa propagation, les actions dans l'ordre face à un départ de feu.</p>
+<div class="btns"><a class="btn main" href="memo-equipier-premiere-intervention.pdf" download>Télécharger le mémo</a><a class="btn alt" href="memo-equipier-premiere-intervention-a-imprimer.pdf" download>Version à imprimer</a></div></div>
+</section>
+
+<section class="memo" id="evacuation">
+<img src="apercu-evacuation.jpg" alt="Première page du mémo Chargé d'évacuation" width="150" height="212" loading="lazy">
+<div><h2>Chargé d'évacuation</h2><p>Formation Évacuation. Le rôle du guide-file et du serre-file, les quatre réflexes, la conduite à tenir face à la fumée.</p>
+<div class="btns"><a class="btn main" href="memo-evacuation.pdf" download>Télécharger le mémo</a><a class="btn alt" href="memo-evacuation-a-imprimer.pdf" download>Version à imprimer</a></div></div>
+</section>
+
+<div class="note" id="epi-evac"><strong>Vous avez suivi la formation EPI/EVAC ?</strong> Téléchargez les deux mémos : <a href="#epi">Équipier de première intervention</a> et <a href="#evacuation">Chargé d'évacuation</a>.</div>
+</main>
+<footer><div class="wrap">Teranga M&amp;J Formation · 16 route de Saint-André, 27000 Évreux · <a href="tel:+33668894338">06 68 89 43 38</a> · <a href="mailto:terangamj@gmail.com">terangamj@gmail.com</a><br>Ces mémos sont réservés aux stagiaires de Teranga M&amp;J Formation. Ils ne remplacent pas la formation.</div></footer>
+</body>
+</html>
