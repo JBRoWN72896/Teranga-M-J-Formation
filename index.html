@@ -191,7 +191,7 @@
 }
 </script>
 <style>
-:root{--paper:#f5f5f1;--ink:#15202b;--red:#d4111f;--amber:#ee9a14;--teal:#0e8793;--green:#3f9a2b;--muted:#4f5a64;--rule:#c9ccc4;--panel:#ebebe4;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--ease-out:cubic-bezier(.23,1,.32,1);--sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}
+:root{--paper:#f5f5f1;--ink:#15202b;--red:#c90f1c;--amber:#ee9a14;--teal:#0e8793;--green:#3f9a2b;--muted:#4f5a64;--rule:#c9ccc4;--panel:#ebebe4;--serif:'Source Serif 4',Georgia,'Times New Roman',serif;--ease-out:cubic-bezier(.23,1,.32,1);--sans:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{font-optical-sizing:auto;margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
@@ -214,7 +214,7 @@ h1,h2,h3,h4{margin:0}
   .btn-line:hover{background:var(--ink);color:#fff}
 }
 /* validation en ligne, après la saisie */
-.field input:user-invalid,.field select:user-invalid,.field textarea:user-invalid{border-color:#d4111f;box-shadow:0 0 0 1px #d4111f}
+.field input:user-invalid,.field select:user-invalid,.field textarea:user-invalid{border-color:#c90f1c;box-shadow:0 0 0 1px #c90f1c}
 /* header */
 .top{position:sticky;border-bottom:1px solid rgba(21,32,43,.2);background:rgba(245,245,241,.82);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);position:sticky;top:0;z-index:20}
 .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding-top:12px;padding-bottom:12px}
@@ -226,8 +226,8 @@ h1,h2,h3,h4{margin:0}
 .top nav a{text-decoration:none}
 .top nav a.btn{text-decoration:none}
 .top nav .tel{white-space:nowrap}
-.kicker{margin:0 0 14px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
-.kicker.gray{color:var(--muted)}
+.objet{margin:0 0 14px;font-size:18px;font-weight:600;color:var(--muted)}
+.h-petit{font-size:26px;margin-bottom:16px}
 /* hero */
 .hero{display:flex;flex-wrap:wrap;gap:48px 64px;align-items:flex-start;padding-top:72px;padding-bottom:64px}
 .hero-main{flex:1 1 560px;min-width:0}
@@ -250,7 +250,7 @@ h1{font-family:var(--serif);font-weight:600;font-size:66px;line-height:1.05;lett
 .figs .n{color:var(--amber);margin:0;font-family:var(--serif);font-weight:600;font-size:56px;line-height:1;letter-spacing:-.02em}
 .figs p+p,.figs div p:last-child{margin:10px 0 0}
 .figs .n+p{font-size:16px}
-.figures .src{margin-top:0;padding-bottom:26px;font-size:13px;color:#b6c0ca;line-height:1.5}
+.figures .src{margin-top:0;padding-bottom:26px;font-size:14px;color:#b6c0ca;line-height:1.5}
 /* sections */
 .sec{padding-top:84px;padding-bottom:20px}
 h2{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.12;letter-spacing:-.012em}
@@ -264,7 +264,7 @@ details.f summary::-webkit-details-marker{display:none}
 .f-name small{display:block;margin-top:5px;font-size:17px;color:var(--muted)}
 .f-dur{flex:0 0 96px;font-family:var(--serif);font-weight:600;font-size:26px}
 .f-meta{flex:1 1 190px;font-size:16px}
-.f-meta i{display:block;font-style:normal;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.f-meta i{display:block;font-style:normal;font-size:15px;color:var(--muted)}
 .f-more{flex:0 0 auto;font-weight:700;font-size:15px;color:var(--red)}
 .f-more::before{content:"Voir le programme  +"}
 details.f[open] .f-more::before{content:"Masquer  \2212"}
@@ -272,8 +272,8 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 .f-hook{margin:0 0 20px;font-size:19px;max-width:40em}
 .f-cols{display:flex;flex-wrap:wrap;gap:24px 56px}
 .f-cols>div{flex:1 1 320px;min-width:0}
-.f-cols h4{margin:18px 0 6px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.f-cols h4:first-child{margin-top:0}
+.f-cols h3{margin:20px 0 6px;font-size:17px;font-weight:700;color:var(--ink)}
+.f-cols h3:first-child{margin-top:0}
 .f-cols p{margin:0}
 .f-cols ul,.f-cols ol{margin:0;padding-left:22px}
 .f-cols li{margin:0 0 8px}
@@ -289,7 +289,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 .q{padding:12px 0;border-top:1px solid var(--rule)}
 .q p{margin:0}
 .q span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
-.src{font-size:13px;color:var(--muted);margin:12px 0 0}
+.src{font-size:14px;color:var(--muted);margin-top:12px;margin-bottom:0}
 /* méthode */
 .band{background:var(--panel);margin-top:64px}
 .band .wrap{padding-top:80px;padding-bottom:80px}
@@ -305,7 +305,7 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 .two>div{flex:1 1 380px;min-width:0}
 .two h2{font-size:36px;margin-bottom:16px}
 .two p{margin:0 0 14px}
-.gray-t{margin:26px 0 8px;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--sans)}
+.gray-t{margin:26px 0 8px;font-size:18px;font-weight:700;color:var(--ink);font-family:var(--sans)}
 .zone-h{font-weight:700}
 .f-more::before,details.f summary{transition:color 160ms ease}
 @supports (interpolate-size:allow-keywords){
@@ -314,7 +314,8 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
   details.f[open]::details-content,.faq-list details[open]::details-content{block-size:auto}
 }
 /* faq */
-.faq{max-width:900px;padding-top:64px}
+.faq{padding-top:64px}
+.faq-list{max-width:900px}
 .faq h2{margin-bottom:24px}
 .faq-list{border-top:2px solid var(--ink)}
 .faq-list details{padding:16px 0;border-bottom:1px solid #b2b6ae}
@@ -352,8 +353,8 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 .foot b{color:var(--ink)}
 .mentions{background:var(--panel);font-size:14px;color:#3d4853}
 .mentions .wrap{padding-top:34px;padding-bottom:90px}
-.mentions h5{margin:0 0 14px;font-family:var(--serif);font-size:20px;color:var(--ink)}
-.mentions h6{margin:14px 0 4px;font-size:14px;color:var(--ink)}
+.mentions h2{margin:0 0 14px;font-family:var(--serif);font-size:20px;color:var(--ink)}
+.mentions h3{margin:14px 0 4px;font-size:14px;color:var(--ink)}
 .mentions p{margin:0 0 8px}
 .mentions-grid{display:flex;flex-wrap:wrap;gap:20px 40px}
 .mentions-grid>div{flex:1 1 280px;min-width:0}
@@ -369,8 +370,6 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 @media(max-width:700px){
   body{font-size:17px}
   .wrap{padding-left:20px;padding-right:20px}
-  .top{position:relative}
-  .top nav a:not(.tel):not(.btn){display:none}
   h1{font-size:38px}
   .lede{font-size:19px}
   .form-shell{padding:22px}
@@ -440,7 +439,6 @@ h1{animation:masque 390ms var(--ease-out) both}
 @keyframes bute-g{0%{transform:none}30%{transform:translateX(-9px)}65%{transform:translateX(3px)}100%{transform:none}}
 .bute{animation:bute-g 340ms ease-out 1}
 /* 6. Un seul point focal */
-.hero .kicker{color:var(--muted)}
 .top .btn{min-height:46px}
 .focal-ailleurs .top .btn-red{background:transparent;color:var(--ink);border-color:var(--ink)}
 /* 8. Loi de Fitts : cibles plus grandes */
@@ -483,7 +481,6 @@ h1{animation:masque 390ms var(--ease-out) both}
 /* 7. Au clavier ou en usage répété, pas d'attente */
 .clavier details::details-content,.clavier .ic svg,.clavier details.f::before{transition-duration:0s!important}
 @media(max-width:700px){
-  .top nav{width:100%;justify-content:space-between}
   .sticky-bar{transition:transform 200ms var(--ease-out)}
   .sticky-bar a{min-height:58px;display:flex;align-items:center;justify-content:center}
   .focal-ailleurs .sticky-bar{transform:translateY(110%)}
@@ -502,26 +499,55 @@ h1{animation:masque 390ms var(--ease-out) both}
 }
 @media print{.js [data-masque]{clip-path:none}}
 
+/* ===== Corrections du 27 décembre ===== */
+.saut{position:absolute;left:16px;top:-80px;z-index:80;background:var(--ink);color:#fff;padding:14px 20px;font-weight:700}
+.saut:focus{top:12px}
+h1,h2{text-wrap:balance}
+.menu-b{display:none}
+.focal-ailleurs .cb:not(.force){visibility:hidden}
+.reperes{flex:1 1 380px;min-width:0;margin:0;border-top:2px solid var(--ink)}
+.reperes div{display:flex;flex-wrap:wrap;gap:4px 24px;padding:14px 0;border-bottom:1px solid #b2b6ae}
+.reperes dt{flex:0 0 190px;color:var(--muted)}
+.reperes dd{flex:1 1 220px;margin:0;font-weight:600;overflow-wrap:anywhere}
+#formateur{padding-bottom:0}
+@media(min-width:901px){.pull{position:sticky;top:112px}}
+@media(max-width:700px){
+  .top{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .bar{flex-wrap:nowrap;padding-top:8px;padding-bottom:12px}
+  .brand{gap:10px;min-width:0}
+  .brand img{width:46px;height:46px}
+  .brand span{font-size:18px;line-height:1.15}
+  .js .menu-b{display:block;flex:none;min-height:46px;padding:0 14px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:transparent;border:2px solid var(--ink);border-radius:2px;cursor:pointer}
+  .menu-b[aria-expanded="true"]{background:var(--ink)!important;color:#fff!important}
+  .js .top nav{display:none}
+  .js .top nav.ouvert{display:block;position:absolute;left:0;right:0;top:100%;background:var(--paper);padding:4px 20px 20px;border-bottom:2px solid var(--ink)}
+  .js .top nav.ouvert a:not(.btn){display:flex;min-height:50px;font-size:18px;border-bottom:1px solid var(--rule)}
+  .js .top nav.ouvert .btn{display:block;margin-top:16px}
+  .cb{bottom:70px}
+  .reperes dt{flex-basis:100%}
+}
 </style>
-<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');</script>
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js','focal-ailleurs');</script>
 </head>
 
 <body id="haut">
+<a class="saut" href="#contenu">Aller au contenu</a>
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#haut"><img src="data:image/png;base64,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" alt="Logo TERANGA M&amp;J FORMATION" width="56" height="56"><span>Teranga M&amp;J Formation</span></a>
-    <nav>
-      <a href="#formations">Formations</a><a href="#methode">Méthode</a><a href="#zone">Zone</a><a href="#faq">Questions</a>
+    <button type="button" class="menu-b" id="menu-b" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="#formations">Formations</a><a href="#formateur">Formateur</a><a href="#methode">Méthode</a><a href="#zone">Zone</a><a href="#faq">Questions</a>
       <a class="tel" href="tel:+33668894338" data-umami-event="appel">06 68 89 43 38</a>
       <a class="btn btn-red" href="#devis" data-umami-event="cta-devis-header">Demander un devis</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="contenu">
 <section class="wrap hero">
   <div class="hero-main">
-    <p class="kicker">Formation incendie et secourisme en entreprise</p>
+    <p class="objet">Formation incendie et secourisme en entreprise</p>
     <h1>Quand ça arrive, vos équipes savent quoi faire.</h1>
     <p class="lede">Formez vos collaborateurs à réagir face à un incendie, une évacuation ou un accident du travail. La formation se déroule chez vous, avec exercices pratiques à chaque session.</p>
     <div class="cta"><a class="btn btn-red btn-lg" href="#devis" data-umami-event="cta-devis-hero">Demander un devis</a><a class="alt-tel" href="tel:+33668894338" data-umami-event="appel">ou appeler le 06 68 89 43 38</a></div>
@@ -534,7 +560,7 @@ h1{animation:masque 390ms var(--ease-out) both}
       <div><dt>Durées</dt><dd>De 1 h à 14 h</dd></div>
       <div><dt>Zone</dt><dd>Normandie, Île-de-France</dd></div>
       <div><dt>Tarif</dt><dd>Sur devis</dd></div>
-      <div><dt>Financement</dt><dd>OPCO possible</dd></div>
+      <div><dt>Financement</dt><dd>OPCO possible, via un partenaire certifié Qualiopi</dd></div>
     </dl>
   </aside>
 </section>
@@ -548,8 +574,19 @@ h1{animation:masque 390ms var(--ease-out) both}
   <p class="wrap src">Sources : bilan pédagogique et financier</p>
 </section>
 
+<section class="wrap sec two" id="formateur">
+  <div>
+    <h2>Votre formateur est sapeur-pompier professionnel</h2>
+    <p>Joseph Gomis dirige Teranga M&amp;J Formation. Adjudant-chef de sapeurs-pompiers professionnels dans l'Eure et ancien sapeur-pompier de Paris, il forme depuis 2007 des pompiers et des civils.</p>
+  </div>
+  <dl class="reperes">
+    <div><dt>Formateur depuis</dt><dd>2007</dd></div>
+    <div><dt>Secourisme du travail</dt><dd>Habilitation INRS n° H38756/2026/SST-1/O/14, valable jusqu'au 26/03/2031</dd></div>
+    <div><dt>Organisme de formation</dt><dd>Déclaré sous le numéro 28270308227</dd></div>
+  </dl>
+</section>
+
 <section class="wrap sec" id="formations">
-  <p class="kicker">Le catalogue</p>
   <h2>Six formations, toutes réalisables chez vous</h2>
   <p class="sub">Chaque session combine apports courts et mise en pratique. Le formateur apporte son matériel. Ouvrez une formation pour voir son programme.</p>
   <div class="flist">
@@ -564,8 +601,8 @@ h1{animation:masque 390ms var(--ease-out) both}
   <div class="f-body">
     <p class="f-hook">Une session courte pour apprendre à reconnaître un départ de feu et à agir avec le bon extincteur, dans le bon geste.</p>
     <div class="f-cols">
-      <div><h4>Public concerné</h4><p>Tout salarié souhaitant s'initier à la lutte contre l'incendie, y compris hors désignation officielle.</p><h4>Prérequis</h4><p>Aucun.</p><h4>Objectifs</h4><ul><li>Identifier les classes de feu (A à F)</li><li>Choisir l'agent extincteur adapté</li><li>Utiliser un extincteur en sécurité</li></ul></div>
-      <div><h4>Programme</h4><ol><li><b>Le triangle du feu</b> Comprendre comment un feu naît et se propage.</li><li><b>Les classes de feu</b> Reconnaître un feu A, B, C, D ou F et l'agent extincteur qui lui correspond.</li><li><b>Les types d'extincteurs</b> Eau pulvérisée, CO₂ : usages, limites, entretien.</li><li><b>Mise en pratique</b> Manipulation d'un extincteur sur générateur de flammes écologique.</li></ol></div>
+      <div><h3>Public concerné</h3><p>Tout salarié souhaitant s'initier à la lutte contre l'incendie, y compris hors désignation officielle.</p><h3>Prérequis</h3><p>Aucun.</p><h3>Objectifs</h3><ul><li>Identifier les classes de feu (A à F)</li><li>Choisir l'agent extincteur adapté</li><li>Utiliser un extincteur en sécurité</li></ul></div>
+      <div><h3>Programme</h3><ol><li><b>Le triangle du feu</b> Comprendre comment un feu naît et se propage.</li><li><b>Les classes de feu</b> Reconnaître un feu A, B, C, D ou F et l'agent extincteur qui lui correspond.</li><li><b>Les types d'extincteurs</b> Eau pulvérisée, CO₂ : usages, limites, entretien.</li><li><b>Mise en pratique</b> Manipulation d'un extincteur sur générateur de flammes écologique.</li></ol></div>
     </div>
     <p class="f-foot"><a class="btn btn-line" href="#devis" data-preset="extincteur" data-umami-event="devis-formation">Demander un devis pour cette formation</a></p>
   </div>
@@ -581,8 +618,8 @@ h1{animation:masque 390ms var(--ease-out) both}
   <div class="f-body">
     <p class="f-hook">Forme les salariés désignés EPI à intervenir dans les premières minutes d'un départ de feu, avant l'arrivée des secours.</p>
     <div class="f-cols">
-      <div><h4>Public concerné</h4><p>Personnel désigné équipier de première intervention (EPI/ESI) dans l'organisation incendie de l'établissement.</p><h4>Prérequis</h4><p>Aucun.</p><h4>Objectifs</h4><ul><li>Connaître son rôle dans le plan d'organisation incendie</li><li>Donner l'alerte selon la procédure interne</li><li>Utiliser les moyens de première intervention (extincteurs, RIA)</li><li>Agir en sécurité face à un feu réel</li></ul></div>
-      <div><h4>Programme</h4><ol><li><b>Cadre réglementaire</b> Rôle de l'EPI, obligations de l'employeur (Code du travail, art. R.4227-28, R.4227-38, R.4227-39).</li><li><b>Naissance et propagation du feu</b> Triangle du feu, classes de feu, comportement des fumées.</li><li><b>Moyens de première intervention</b> Extincteurs et robinets d'incendie armés (RIA) : fonctionnement, usage, limites.</li><li><b>Alerte et consignes</b> Donner l'alerte, guider les secours, articulation avec l'évacuation.</li><li><b>Pratique sur bac à feu écologique</b></li></ol></div>
+      <div><h3>Public concerné</h3><p>Personnel désigné équipier de première intervention (EPI/ESI) dans l'organisation incendie de l'établissement.</p><h3>Prérequis</h3><p>Aucun.</p><h3>Objectifs</h3><ul><li>Connaître son rôle dans le plan d'organisation incendie</li><li>Donner l'alerte selon la procédure interne</li><li>Utiliser les moyens de première intervention (extincteurs, RIA)</li><li>Agir en sécurité face à un feu réel</li></ul></div>
+      <div><h3>Programme</h3><ol><li><b>Cadre réglementaire</b> Rôle de l'EPI, obligations de l'employeur (Code du travail, art. R.4227-28, R.4227-38, R.4227-39).</li><li><b>Naissance et propagation du feu</b> Triangle du feu, classes de feu, comportement des fumées.</li><li><b>Moyens de première intervention</b> Extincteurs et robinets d'incendie armés (RIA) : fonctionnement, usage, limites.</li><li><b>Alerte et consignes</b> Donner l'alerte, guider les secours, articulation avec l'évacuation.</li><li><b>Pratique sur bac à feu écologique</b></li></ol></div>
     </div>
     <p class="f-foot"><a class="btn btn-line" href="#devis" data-preset="epi" data-umami-event="devis-formation">Demander un devis pour cette formation</a></p>
   </div>
@@ -598,8 +635,8 @@ h1{animation:masque 390ms var(--ease-out) both}
   <div class="f-body">
     <p class="f-hook">Le programme complet de l'équipier de première intervention, puis une évacuation de vos locaux, chronométrée et observée par le formateur. Vous repartez avec des équipiers formés et un exercice déjà tracé dans votre registre de sécurité.</p>
     <div class="f-cols">
-      <div><h4>Public concerné</h4><p>Personnel désigné équipier de première intervention (EPI/ESI) dans l'organisation incendie de l'établissement.</p><h4>Prérequis</h4><p>Aucun.</p><h4>Objectifs</h4><ul><li>Connaître son rôle dans le plan d'organisation incendie</li><li>Donner l'alerte selon la procédure interne</li><li>Utiliser les moyens de première intervention (extincteurs, RIA)</li><li>Agir en sécurité face à un feu réel</li><li>Appliquer les consignes d'évacuation de l'établissement jusqu'au point de rassemblement</li></ul></div>
-      <div><h4>Programme</h4><ol><li><b>Cadre réglementaire</b> Rôle de l'EPI, obligations de l'employeur (Code du travail, art. R.4227-28, R.4227-38, R.4227-39).</li><li><b>Naissance et propagation du feu</b> Triangle du feu, classes de feu, comportement des fumées.</li><li><b>Moyens de première intervention</b> Extincteurs et robinets d'incendie armés (RIA) : fonctionnement, usage, limites.</li><li><b>Alerte et consignes</b> Donner l'alerte, guider les secours, articulation avec l'évacuation.</li><li><b>Pratique sur bac à feu écologique</b></li><li><b>Exercice d'évacuation</b> Déclenchement de l'alarme, évacuation chronométrée, comptage au point de rassemblement.</li><li><b>Débriefing à chaud</b> Ce qui a fonctionné, ce qui a bloqué, ce qu'il faut corriger.</li></ol><h4>Ce que vous recevez</h4><ul><li>Un compte rendu d'exercice daté : temps d'évacuation, observations, axes d'amélioration</li><li>L'inscription de l'exercice dans votre registre de sécurité, à présenter en cas de contrôle (Code du travail, art. R.4227-39)</li><li>Une attestation individuelle par participant</li></ul></div>
+      <div><h3>Public concerné</h3><p>Personnel désigné équipier de première intervention (EPI/ESI) dans l'organisation incendie de l'établissement.</p><h3>Prérequis</h3><p>Aucun.</p><h3>Objectifs</h3><ul><li>Connaître son rôle dans le plan d'organisation incendie</li><li>Donner l'alerte selon la procédure interne</li><li>Utiliser les moyens de première intervention (extincteurs, RIA)</li><li>Agir en sécurité face à un feu réel</li><li>Appliquer les consignes d'évacuation de l'établissement jusqu'au point de rassemblement</li></ul></div>
+      <div><h3>Programme</h3><ol><li><b>Cadre réglementaire</b> Rôle de l'EPI, obligations de l'employeur (Code du travail, art. R.4227-28, R.4227-38, R.4227-39).</li><li><b>Naissance et propagation du feu</b> Triangle du feu, classes de feu, comportement des fumées.</li><li><b>Moyens de première intervention</b> Extincteurs et robinets d'incendie armés (RIA) : fonctionnement, usage, limites.</li><li><b>Alerte et consignes</b> Donner l'alerte, guider les secours, articulation avec l'évacuation.</li><li><b>Pratique sur bac à feu écologique</b></li><li><b>Exercice d'évacuation</b> Déclenchement de l'alarme, évacuation chronométrée, comptage au point de rassemblement.</li><li><b>Débriefing à chaud</b> Ce qui a fonctionné, ce qui a bloqué, ce qu'il faut corriger.</li></ol><h3>Ce que vous recevez</h3><ul><li>Un compte rendu d'exercice daté : temps d'évacuation, observations, axes d'amélioration</li><li>L'inscription de l'exercice dans votre registre de sécurité, à présenter en cas de contrôle (Code du travail, art. R.4227-39)</li><li>Une attestation individuelle par participant</li></ul></div>
     </div>
     <p class="f-foot"><a class="btn btn-line" href="#devis" data-preset="epi-exercice" data-umami-event="devis-formation">Demander un devis pour cette formation</a></p>
   </div>
@@ -615,8 +652,8 @@ h1{animation:masque 390ms var(--ease-out) both}
   <div class="f-body">
     <p class="f-hook">Prépare les guides-file et serre-file à organiser une évacuation rapide, ordonnée et complète.</p>
     <div class="f-cols">
-      <div><h4>Public concerné</h4><p>Salariés désignés guide-file ou serre-file, membres du service de sécurité incendie de l'établissement.</p><h4>Prérequis</h4><p>Aucun.</p><h4>Objectifs</h4><ul><li>Connaître les missions du guide-file et du serre-file</li><li>Organiser le cheminement vers les points de rassemblement</li><li>Vérifier l'évacuation complète d'une zone</li><li>Prendre en compte les personnes en situation de handicap</li></ul></div>
-      <div><h4>Programme</h4><ol><li><b>Cadre réglementaire</b> Obligations liées à l'évacuation, rôle de chacun dans le dispositif.</li><li><b>Missions du guide-file et du serre-file</b> Répartition des rôles, vérification des zones, gestion des personnes en difficulté.</li><li><b>Cheminement et points de rassemblement</b> Lecture des plans d'évacuation, itinéraires, issues de secours.</li><li><b>Exercice pratique</b> Évacuation simulée sur site, chronométrée.</li><li><b>Retour d'expérience</b> Analyse de l'exercice, axes d'amélioration.</li></ol></div>
+      <div><h3>Public concerné</h3><p>Salariés désignés guide-file ou serre-file, membres du service de sécurité incendie de l'établissement.</p><h3>Prérequis</h3><p>Aucun.</p><h3>Objectifs</h3><ul><li>Connaître les missions du guide-file et du serre-file</li><li>Organiser le cheminement vers les points de rassemblement</li><li>Vérifier l'évacuation complète d'une zone</li><li>Prendre en compte les personnes en situation de handicap</li></ul></div>
+      <div><h3>Programme</h3><ol><li><b>Cadre réglementaire</b> Obligations liées à l'évacuation, rôle de chacun dans le dispositif.</li><li><b>Missions du guide-file et du serre-file</b> Répartition des rôles, vérification des zones, gestion des personnes en difficulté.</li><li><b>Cheminement et points de rassemblement</b> Lecture des plans d'évacuation, itinéraires, issues de secours.</li><li><b>Exercice pratique</b> Évacuation simulée sur site, chronométrée.</li><li><b>Retour d'expérience</b> Analyse de l'exercice, axes d'amélioration.</li></ol></div>
     </div>
     <p class="f-foot"><a class="btn btn-line" href="#devis" data-preset="evacuation" data-umami-event="devis-formation">Demander un devis pour cette formation</a></p>
   </div>
@@ -633,8 +670,8 @@ h1{animation:masque 390ms var(--ease-out) both}
     <p class="f-hook">La formation initiale de secourisme en entreprise, conforme au référentiel national SST.</p>
     <p class="f-hook">Habilité par l'INRS à dispenser la formation Sauveteur Secouriste du Travail, n° H38756/2026/SST-1/O/14, valable jusqu'au 26/03/2031.</p>
     <div class="f-cols">
-      <div><h4>Public concerné</h4><p>Tout salarié, avec ou sans mission de secours désignée dans l'entreprise.</p><h4>Prérequis</h4><p>Aucun.</p><h4>Objectifs</h4><ul><li>Protéger, examiner, alerter, secourir</li><li>Réaliser les gestes de premiers secours</li><li>Repérer les situations dangereuses dans l'entreprise</li></ul></div>
-      <div><h4>Programme</h4><ol><li><b>Protéger et examiner</b> Sécuriser la zone, évaluer l'état de la victime.</li><li><b>Alerter</b> Structurer et transmettre un message d'alerte efficace.</li><li><b>Secourir</b> Malaise, plaie, brûlure, hémorragie, étouffement, traumatisme.</li><li><b>Arrêt cardiaque et DAE</b> Réanimation cardio-pulmonaire, utilisation d'un défibrillateur.</li><li><b>Prévention</b> Identifier les risques dans son environnement de travail.</li></ol></div>
+      <div><h3>Public concerné</h3><p>Tout salarié, avec ou sans mission de secours désignée dans l'entreprise.</p><h3>Prérequis</h3><p>Aucun.</p><h3>Objectifs</h3><ul><li>Protéger, examiner, alerter, secourir</li><li>Réaliser les gestes de premiers secours</li><li>Repérer les situations dangereuses dans l'entreprise</li></ul></div>
+      <div><h3>Programme</h3><ol><li><b>Protéger et examiner</b> Sécuriser la zone, évaluer l'état de la victime.</li><li><b>Alerter</b> Structurer et transmettre un message d'alerte efficace.</li><li><b>Secourir</b> Malaise, plaie, brûlure, hémorragie, étouffement, traumatisme.</li><li><b>Arrêt cardiaque et DAE</b> Réanimation cardio-pulmonaire, utilisation d'un défibrillateur.</li><li><b>Prévention</b> Identifier les risques dans son environnement de travail.</li></ol></div>
     </div>
     <p class="f-foot"><a class="btn btn-line" href="#devis" data-preset="sst" data-umami-event="devis-formation">Demander un devis pour cette formation</a></p>
   </div>
@@ -650,8 +687,8 @@ h1{animation:masque 390ms var(--ease-out) both}
   <div class="f-body">
     <p class="f-hook">Le recyclage obligatoire pour conserver son certificat SST à jour.</p>
     <div class="f-cols">
-      <div><h4>Public concerné</h4><p>Titulaires du certificat SST dont la validité arrive à échéance.</p><h4>Prérequis</h4><p>Être titulaire du certificat SST.</p><h4>Objectifs</h4><ul><li>Réactualiser les gestes de premiers secours</li><li>Intégrer les évolutions réglementaires et techniques</li><li>Renouveler son certificat SST pour 24 mois</li></ul></div>
-      <div><h4>Programme</h4><ol><li><b>Révision des gestes de base</b> Protéger, examiner, alerter, secourir.</li><li><b>Mises en situation</b> Cas concrets adaptés aux risques de l'entreprise.</li><li><b>Actualisation</b> Évolutions des techniques et de la réglementation depuis la dernière session.</li></ol></div>
+      <div><h3>Public concerné</h3><p>Titulaires du certificat SST dont la validité arrive à échéance.</p><h3>Prérequis</h3><p>Être titulaire du certificat SST.</p><h3>Objectifs</h3><ul><li>Réactualiser les gestes de premiers secours</li><li>Intégrer les évolutions réglementaires et techniques</li><li>Renouveler son certificat SST pour 24 mois</li></ul></div>
+      <div><h3>Programme</h3><ol><li><b>Révision des gestes de base</b> Protéger, examiner, alerter, secourir.</li><li><b>Mises en situation</b> Cas concrets adaptés aux risques de l'entreprise.</li><li><b>Actualisation</b> Évolutions des techniques et de la réglementation depuis la dernière session.</li></ol></div>
     </div>
     <p class="f-foot"><a class="btn btn-line" href="#devis" data-preset="mac" data-umami-event="devis-formation">Demander un devis pour cette formation</a></p>
   </div>
@@ -667,7 +704,7 @@ h1{animation:masque 390ms var(--ease-out) both}
       <figcaption>Stagiaire, formation évacuation, Île-de-France, janvier 2026</figcaption>
     </figure>
     <div class="qs">
-      <p class="kicker gray">Extraits de fiches d'évaluation</p>
+      <h2 class="h-petit">Ce qu'en disent les stagiaires</h2>
       <div class="rail"><div class="rail-in"><div class="q"><p>« Intervenant clair et pédagogue ! Formation efficace ! »</p><span>Formation évacuation, Île-de-France, janvier 2026</span></div><div class="q"><p>« Le formateur était bien à notre écoute et répondait à nos demandes. »</p><span>Équipier de première intervention, Normandie, septembre 2026</span></div><div class="q"><p>« Très bien, évacuation avec effets pyrotechniques. »</p><span>Équipier de première intervention, Île-de-France, septembre 2026</span></div><div class="q"><p>« Formation très intéressante et assez vivante. »</p><span>Équipier de première intervention, Île-de-France, octobre 2026</span></div><div class="q"><p>« Cette formation est la plus complète et intéressante de celles réalisées auparavant. Formateur très pédagogique. »</p><span>Équipier de première intervention, Île-de-France, octobre 2026</span></div><div class="q"><p>« Quizz à faire sur le téléphone très sympa. »</p><span>Équipier de première intervention, Île-de-France, septembre 2026</span></div></div></div>
       <p class="src">Avis relevés sur les fiches d'évaluation de fin de formation et reproduits mot pour mot, sans nom de stagiaire ni d'entreprise. Sessions dispensées notamment pour le compte de différents organismes de formation (incendie et secourisme), en Normandie et en Île-de-France.</p>
     </div>
@@ -676,7 +713,6 @@ h1{animation:masque 390ms var(--ease-out) both}
 
 <section class="band" id="methode">
   <div class="wrap">
-    <p class="kicker">Déroulement</p>
     <h2>De la demande de devis à l'attestation</h2>
     <div class="steps">
       <div><p class="sn">1</p><h3>Vous demandez un devis</h3><p>Par le formulaire ou par téléphone.</p></div>
@@ -723,21 +759,23 @@ h1{animation:masque 390ms var(--ease-out) both}
           <div class="field full"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field">
             <label for="f-formation">Formation souhaitée</label>
-            <select id="f-formation" name="formation">
+            <select id="f-formation" name="formation" required>
+              <option value="" disabled selected>Choisir une formation</option>
               <optgroup label="Incendie"><option>Extincteurs</option><option>EPI</option><option>EPI + exercice d'évacuation</option><option>Évacuation</option></optgroup>
               <optgroup label="Secourisme"><option>SST</option><option>MAC SST</option></optgroup>
               <optgroup label="À préciser ensemble"><option>Plusieurs formations</option><option>Besoin de conseil</option></optgroup>
             </select>
           </div>
+          <div class="field"><label for="f-ville">Ville de la formation (facultatif)</label><input id="f-ville" name="ville" type="text" autocomplete="address-level2"></div>
           <div class="field"><label for="f-participants">Nombre de participants (facultatif)</label><div class="pas"><button type="button" data-pas="-1" aria-label="Un participant de moins">&minus;</button><input id="f-participants" name="participants" type="number" min="1" inputmode="numeric"><button type="button" data-pas="1" aria-label="Un participant de plus">+</button></div></div>
-          <details class="plus"><summary><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span>Ajouter un téléphone ou un message</summary><div class="form-grid">
-          <div class="field full"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
-          <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Ville, période souhaitée, précisions utiles"></textarea></div>
+          <div class="field"><label for="f-tel">Téléphone (facultatif)</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel"></div>
+          <details class="plus"><summary><span class="ic" aria-hidden="true"><svg class="a" viewBox="0 0 18 18"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg><svg class="b" viewBox="0 0 18 18"><path d="M2 9h14" stroke="currentColor" stroke-width="2.4"/></svg></span>Ajouter un message</summary><div class="form-grid">
+          <div class="field full"><label for="f-message">Message</label><textarea id="f-message" name="message" placeholder="Période souhaitée, précisions utiles"></textarea></div>
           </div></details>
         </div>
         <div class="hp" aria-hidden="true"><label for="f-gotcha">Ne pas remplir</label><input id="f-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
 
-        <p class="form-info" id="form-info" hidden><b>Vos données.</b> Elles sont transmises via Formspree (société américaine, donc hors Union européenne), puis par e-mail à TERANGA M&amp;J FORMATION, uniquement pour répondre à votre demande de devis. Conservation 3 ans. <a href="#mentions-legales">Vos droits et détails</a></p>
+        <p class="form-info" id="form-info" hidden><b>Vos données.</b> Elles sont transmises via Formspree (société américaine, donc hors Union européenne), puis par e-mail à TERANGA M&amp;J FORMATION, uniquement pour répondre à votre demande de devis. Elles sont conservées 3 ans après le dernier échange. <a href="#mentions-legales">Vos droits et détails</a></p>
 
         <div class="consent">
           <input type="checkbox" id="f-consent" required>
@@ -749,7 +787,6 @@ h1{animation:masque 390ms var(--ease-out) both}
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
 
         <p class="form-note" id="note-mailto">Les informations recueillies via ce formulaire sont utilisées uniquement pour répondre à votre demande de devis. Elles ne sont ni conservées au-delà du traitement de votre demande, ni transmises à des tiers. En cliquant sur « Recevoir mon devis », votre messagerie s'ouvre avec un e-mail pré-rempli à envoyer directement à terangamj@gmail.com.</p>
-        <p class="form-note" id="note-service" hidden>Les informations saisies sont transmises par le service Formspree, qui les achemine par e-mail à TERANGA M&amp;J FORMATION. Elles sont utilisées uniquement pour répondre à votre demande de devis, puis conservées 3 ans après le dernier échange. Vous disposez d'un droit d'accès, de rectification et de suppression : terangamj@gmail.com. Réclamation possible auprès de la CNIL.</p>
       </form>
   </div>
 </section>
@@ -764,10 +801,10 @@ h1{animation:masque 390ms var(--ease-out) both}
 
 <section id="mentions-legales" class="mentions">
   <div class="wrap">
-    <h5>Mentions légales</h5>
+    <h2>Mentions légales</h2>
     <div class="mentions-grid">
       <div>
-        <h6>Éditeur du site</h6>
+        <h3>Éditeur du site</h3>
         <p>Joseph Gomis, entrepreneur individuel (micro-entrepreneur) exerçant sous le nom commercial TERANGA M&J FORMATION.<br>
         16 rue de Saint-André, 27000 Évreux, France.<br>
         SIRET : 839 862 026 00037<br>
@@ -775,16 +812,16 @@ h1{animation:masque 390ms var(--ease-out) both}
         Contact : <a href="mailto:terangamj@gmail.com">terangamj@gmail.com</a>, 06 68 89 43 38</p>
       </div>
       <div>
-        <h6>Directeur de la publication</h6>
+        <h3>Directeur de la publication</h3>
         <p>Joseph Gomis.</p>
-        <h6>Hébergement</h6>
+        <h3>Hébergement</h3>
         <p>GitHub Pages, un service de GitHub, Inc.<br>
         88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
       </div>
       <div>
-        <h6>Propriété intellectuelle</h6>
+        <h3>Propriété intellectuelle</h3>
         <p>L'ensemble des contenus de ce site (textes, logo, mise en page) est la propriété de TERANGA M&J FORMATION, sauf mention contraire. Toute reproduction sans autorisation est interdite.</p>
-        <h6>Données personnelles</h6>
+        <h3>Données personnelles</h3>
         <p>Ce site ne comporte pas de suivi publicitaire. Les polices de caractères sont hébergées sur ce site : aucune requête n'est envoyée à Google.</p>
         <p id="legal-mailto">Le formulaire de devis ouvre votre messagerie personnelle : les informations saisies transitent uniquement par votre e-mail, elles ne sont pas stockées sur ce site.</p>
         <p id="legal-service" hidden>Le formulaire de devis transmet les informations saisies via le service Formspree (Formspree, Inc., États-Unis), qui les achemine par e-mail à l'éditeur. Elles sont utilisées uniquement pour répondre à votre demande. Formspree étant établi aux États-Unis et hébergé chez Amazon Web Services aux États-Unis, ce service implique un transfert de données hors de l'Union européenne. Formspree indique encadrer ce transfert par les clauses contractuelles types de la Commission européenne. Une copie des envois peut être conservée sur ses serveurs ; vous pouvez en demander l'effacement à terangamj@gmail.com. Elles sont conservées 3 ans après le dernier échange. Base légale : votre consentement et l'exécution de mesures précontractuelles. Vous disposez d'un droit d'accès, de rectification, d'opposition et de suppression : terangamj@gmail.com. Vous pouvez aussi saisir la CNIL (cnil.fr).</p>
@@ -820,7 +857,6 @@ h1{animation:masque 390ms var(--ease-out) both}
 
   const SERVICE_ON = !!FORM_ENDPOINT;
   document.getElementById('note-mailto').hidden = SERVICE_ON;
-  document.getElementById('note-service').hidden = !SERVICE_ON;
   document.getElementById('form-info').hidden = !SERVICE_ON;
   document.getElementById('legal-mailto').hidden = SERVICE_ON;
   document.getElementById('legal-service').hidden = !SERVICE_ON;
@@ -842,7 +878,7 @@ h1{animation:masque 390ms var(--ease-out) both}
     if (c==='oui') loadUmami(); else if (c!=='non') cb.hidden=false;
     document.getElementById('cb-yes').addEventListener('click',()=>{setC('oui');cb.hidden=true;loadUmami();});
     document.getElementById('cb-no').addEventListener('click',()=>{setC('non');cb.hidden=true;});
-    const manage=document.getElementById('manage-audience'); if(manage){manage.hidden=false;manage.addEventListener('click',()=>{cb.hidden=false;});}
+    const manage=document.getElementById('manage-audience'); if(manage){manage.hidden=false;manage.addEventListener('click',()=>{cb.classList.add('force');cb.hidden=false;document.getElementById('cb-no').focus();});}
   }
   const track = name => { try { if (window.umami) window.umami.track(name); } catch (e) {} };
 
@@ -859,7 +895,7 @@ h1{animation:masque 390ms var(--ease-out) both}
     const fields = {
       'Entreprise': v('f-entreprise'), 'Nom / prénom': v('f-nom'), 'E-mail': v('f-email'),
       'Téléphone': v('f-tel'), 'Formation souhaitée': v('f-formation'),
-      'Nombre de participants': v('f-participants'), 'Message': v('f-message')
+      'Ville de la formation': v('f-ville'), 'Nombre de participants': v('f-participants'), 'Message': v('f-message')
     };
     status.className = 'form-status';
     if (!SERVICE_ON) {
@@ -887,7 +923,7 @@ h1{animation:masque 390ms var(--ease-out) both}
       submitBtn.replaceWith(ok); ok.focus({preventScroll: true});
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const h1 = ok.offsetHeight; ok.style.overflow = 'clip';
-        ok.animate({height: [h0 + 'px', h1 + 'px'], backgroundColor: ['#d4111f', '#2b7420']}, {duration: 280, easing: 'cubic-bezier(.23,1,.32,1)'}).onfinish = () => { ok.style.overflow = ''; window.teranga.une(ok, 'pulse'); };
+        ok.animate({height: [h0 + 'px', h1 + 'px'], backgroundColor: ['#c90f1c', '#2b7420']}, {duration: 280, easing: 'cubic-bezier(.23,1,.32,1)'}).onfinish = () => { ok.style.overflow = ''; window.teranga.une(ok, 'pulse'); };
       }
     }).catch(() => {
       clearTimeout(lent);
@@ -905,6 +941,14 @@ h1{animation:masque 390ms var(--ease-out) both}
   const une=(el,c)=>{ el.classList.remove(c); void el.offsetWidth; el.classList.add(c); el.addEventListener('animationend',()=>el.classList.remove(c),{once:true}); };
   window.teranga={une};
 
+  // Menu sur téléphone
+  const mb=$('#menu-b'), nav=$('#menu');
+  const menu=o=>{ mb.setAttribute('aria-expanded',o); nav.classList.toggle('ouvert',o); };
+  mb.addEventListener('click',()=>menu(mb.getAttribute('aria-expanded')!=='true'));
+  nav.addEventListener('click',e=>{ if(e.target.closest('a')) menu(false); },true);
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&nav.classList.contains('ouvert')){ menu(false); mb.focus(); } });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.top')) menu(false); });
+
   // 5. Titres au masque, et apparition des seuls éléments marquants, une seule fois
   if(root.classList.contains('js')){
     const titres=$$('main h2'), blocs=$$('.figs > div, .steps > div, .pull');
@@ -921,7 +965,7 @@ h1{animation:masque 390ms var(--ease-out) both}
   if('IntersectionObserver' in window){
     const vus=new Set();
     const io=new IntersectionObserver(es=>{ es.forEach(e=>vus[e.isIntersecting?'add':'delete'](e.target)); root.classList.toggle('focal-ailleurs',vus.size>0); });
-    [$('.cta .btn-lg'),$('#devis')].forEach(e=>io.observe(e));
+    [$('.cta'),$('#devis')].forEach(e=>io.observe(e));
   }
 
   // 2 et 7. Ouverture sur place ; plus rapide dès la deuxième fois, immédiate au clavier
