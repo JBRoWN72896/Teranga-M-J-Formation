@@ -356,7 +356,12 @@ details.f[open] .f-more::before{content:"Masquer  \2212"}
 .mentions h2{margin:0 0 14px;font-family:var(--serif);font-size:20px;color:var(--ink)}
 .mentions h3{margin:14px 0 4px;font-size:14px;color:var(--ink)}
 .mentions p{margin:0 0 8px}
-.mentions-grid{display:flex;flex-wrap:wrap;gap:20px 40px}
+.mentions details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--ink);padding:6px 0}
+.mentions details>summary::-webkit-details-marker{display:none}
+.mentions details>summary::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor;transition:transform 160ms ease;flex:0 0 auto}
+.mentions details[open]>summary::before{transform:rotate(90deg)}
+.mentions details>summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mentions-grid{margin-top:14px;display:flex;flex-wrap:wrap;gap:20px 40px}
 .mentions-grid>div{flex:1 1 280px;min-width:0}
 .sticky-bar{display:none}
 @media(max-width:900px){
@@ -801,7 +806,8 @@ h1,h2{text-wrap:balance}
 
 <section id="mentions-legales" class="mentions">
   <div class="wrap">
-    <h2>Mentions légales</h2>
+    <details id="mentions-details">
+    <summary>Mentions légales et données personnelles</summary>
     <div class="mentions-grid">
       <div>
         <h3>Éditeur du site</h3>
@@ -828,6 +834,7 @@ h1,h2{text-wrap:balance}
         <p id="legal-umami" hidden>La fréquentation du site (pages vues, clics sur les boutons) est mesurée avec Umami (Umami Software, Inc., États-Unis), un outil statistique qui ne dépose pas de cookie. Il n'est activé qu'avec votre accord, recueilli par le bandeau affiché à votre première visite. Vous pouvez refuser, ou modifier votre choix à tout moment avec le lien « Mesure d'audience » en bas de page. Sans accord, aucune donnée n'est envoyée à Umami. Le choix est mémorisé dans votre navigateur.</p>
       </div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -1035,6 +1042,11 @@ h1,h2{text-wrap:balance}
     rail.addEventListener('touchend',lache); rail.addEventListener('touchcancel',lache);
   }
 })();
+
+(function(){var d=document.getElementById('mentions-details');if(!d)return;
+function ouvre(){if(location.hash==='#mentions-legales'){d.open=true;}}
+ouvre();window.addEventListener('hashchange',ouvre);
+document.querySelectorAll('a[href="#mentions-legales"]').forEach(function(a){a.addEventListener('click',function(){d.open=true;});});})();
 </script>
 </body>
 </html>
